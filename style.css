@@ -272,7 +272,7 @@ h1,h2,h3{text-wrap:balance}
 .hero-cancel{opacity:.3;background:repeating-conic-gradient(from 0deg at 78% 52%,var(--cream) 0 5deg,transparent 5deg 15deg),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M30 10l4 16 16 4-16 4-4 16-4-16-16-4 16-4z' fill='%23fff6e3' fill-opacity='.7'/%3E%3Cpath d='M118 96c10-18 30-24 38-18-10 0-24 6-38 18z M104 116c16-26 40-34 50-26-14 2-32 12-50 26z' fill='%23f2b632' fill-opacity='.55'/%3E%3Ccircle cx='124' cy='30' r='4' fill='%23fff6e3' fill-opacity='.7'/%3E%3Cpath d='M70 120l3 10 10 3-10 3-3 10-3-10-10-3 10-3z' fill='%23fff6e3' fill-opacity='.7'/%3E%3C/svg%3E") 0 0/190px 190px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 18px 0,transparent 16px,var(--ink) 17px) 0 0/36px 18px repeat-x;pointer-events:none}
 .hero h1{text-shadow:3px 3px 0 var(--cream)}
-.hl{font-family:"Yellowtail",cursive;color:#8a1f10;font-size:1.12em;display:inline-block;rotate:-4deg;text-shadow:3px 3px 0 var(--cream);padding-right:.08em}
+.hl{font-family:"Yellowtail",cursive;color:#8a1f10;font-size:1.35em;display:inline-block;rotate:-4deg;text-shadow:3px 3px 0 var(--cream);padding-right:.08em;padding-bottom:.12em}
 .eyebrow{display:inline-block;background:var(--ink);color:var(--mustard);padding:7px 14px;rotate:-1.5deg;border-radius:6px;letter-spacing:.12em}
 .hero-note{color:var(--ink)}
 .lede{color:var(--ink);font-size:clamp(1.1rem,1.7vw,1.25rem)}
