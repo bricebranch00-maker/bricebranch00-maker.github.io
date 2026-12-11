@@ -114,12 +114,92 @@
           </div>
         </div>
       </div>
-      <svg class="postmark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        <defs><path id="pm-ring" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
-        <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="5"/>
-        <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
-        <text font-size="19" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#pm-ring" startOffset="2%">IRON ROOTS &amp; CO. &#9733; REAL FINDS &#9733;</textPath></text>
-        <text x="100" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="currentColor">IR&amp;Co</text>
+      <svg class="postmark" viewBox="-64 0 340 236" aria-hidden="true" focusable="false">
+      <defs>
+      <filter id="pm-ink" x="-4%" y="-6%" width="108%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="grain"/>
+      <feColorMatrix in="grain" type="luminanceToAlpha" result="grainA"/>
+      <feComponentTransfer in="grainA" result="speck">
+      <feFuncA type="table" tableValues="0 0.15 0.7 1 1 1 1 1"/>
+      </feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="blotch"/>
+      <feColorMatrix in="blotch" type="luminanceToAlpha" result="blotchA"/>
+      <feComponentTransfer in="blotchA" result="blotchM">
+      <feFuncA type="table" tableValues="0.62 0.8 0.95 1 1 1 1"/>
+      </feComponentTransfer>
+      <feComposite in="speck" in2="blotchM" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="wear"/>
+      <feComposite in="warped" in2="wear" operator="in" result="worn"/>
+      <feMerge><feMergeNode in="worn"/></feMerge>
+      </filter>
+      </defs>
+      <g class="pm-ink" filter="url(#pm-ink)" fill="currentColor" stroke="currentColor">
+      <g class="pm-waves" fill="none" stroke-width="3.2" stroke-linecap="round">
+      <path d="M56.0 64 Q50.5 68.6 45.0 64 Q39.5 59.4 34.0 64 Q28.5 68.6 23.0 64 Q17.5 59.4 12.0 64 Q6.5 68.6 1.0 64 Q-4.5 59.4 -10.0 64 Q-12.0 68.6 -14.0 64"/><path d="M56.0 77 Q50.5 72.4 45.0 77 Q39.5 81.6 34.0 77 Q28.5 72.4 23.0 77 Q17.5 81.6 12.0 77 Q6.5 72.4 1.0 77 Q-4.5 81.6 -10.0 77 Q-15.5 72.4 -21.0 77 Q-23.5 81.6 -26.0 77"/><path d="M56.0 90 Q50.5 94.6 45.0 90 Q39.5 85.4 34.0 90 Q28.5 94.6 23.0 90 Q17.5 85.4 12.0 90 Q6.5 94.6 1.0 90 Q-4.5 85.4 -10.0 90 Q-15.5 94.6 -21.0 90 Q-25.5 85.4 -30.0 90"/><path d="M56.0 103 Q50.5 98.4 45.0 103 Q39.5 107.6 34.0 103 Q28.5 98.4 23.0 103 Q17.5 107.6 12.0 103 Q6.5 98.4 1.0 103 Q-4.5 107.6 -10.0 103 Q-15.5 98.4 -21.0 103 Q-23.5 107.6 -26.0 103"/><path d="M56.0 116 Q50.5 120.6 45.0 116 Q39.5 111.4 34.0 116 Q28.5 120.6 23.0 116 Q17.5 111.4 12.0 116 Q6.5 120.6 1.0 116 Q-4.5 111.4 -10.0 116 Q-12.0 120.6 -14.0 116"/>
+      </g>
+      <circle cx="160" cy="118" r="107" fill="none" stroke-width="4.2"/>
+      <circle cx="160" cy="118" r="99.5" fill="none" stroke-width="1.3"/>
+      <circle cx="160" cy="118" r="60" fill="none" stroke-width="1.6"/>
+      <circle cx="160" cy="118" r="56.5" fill="none" stroke-width="0.9"/>
+      <g class="pm-ring" stroke="none" font-family="Karla, Arial, sans-serif" font-weight="700" font-size="15.5">
+      <text transform="translate(93.50 79.18) rotate(-59.72)" x="-1.01" y="0" text-anchor="start">I</text>
+      <text transform="translate(99.31 70.62) rotate(-52.02)" x="-3.95" y="0" text-anchor="start">R</text>
+      <text transform="translate(108.29 60.94) rotate(-42.18)" x="-4.65" y="0" text-anchor="start">O</text>
+      <text transform="translate(118.99 52.83) rotate(-32.18)" x="-4.19" y="0" text-anchor="start">N</text>
+      <text transform="translate(126.14 48.85) rotate(-26.09)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(133.44 45.73) rotate(-20.18)" x="-3.95" y="0" text-anchor="start">R</text>
+      <text transform="translate(146.18 42.25) rotate(-10.34)" x="-4.65" y="0" text-anchor="start">O</text>
+      <text transform="translate(159.24 41.00) rotate(-0.56)" x="-4.65" y="0" text-anchor="start">O</text>
+      <text transform="translate(171.18 41.82) rotate(8.35)" x="-4.11" y="0" text-anchor="start">T</text>
+      <text transform="translate(182.55 44.38) rotate(17.03)" x="-4.03" y="0" text-anchor="start">S</text>
+      <text transform="translate(189.66 46.94) rotate(22.66)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(198.98 51.60) rotate(30.42)" x="-6.43" y="0" text-anchor="start">&amp;</text>
+      <text transform="translate(207.59 57.47) rotate(38.17)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(213.24 62.37) rotate(43.74)" x="-4.26" y="0" text-anchor="start">C</text>
+      <text transform="translate(221.68 71.91) rotate(53.23)" x="-4.65" y="0" text-anchor="start">O</text>
+      <text transform="translate(226.88 79.85) rotate(60.30)" x="-1.32" y="0" text-anchor="start">.</text>
+      </g>
+      <g class="pm-ring pm-ring-bottom" stroke="none" font-family="Karla, Arial, sans-serif" font-weight="700" font-size="12.5">
+      <g transform="translate(76.15 141.48) rotate(74.36)"><polygon points="0.00,-3.88 0.96,-1.32 3.69,-1.20 1.55,0.50 2.28,3.13 0.00,1.63 -2.28,3.13 -1.55,0.50 -3.69,-1.20 -0.96,-1.32"/></g>
+      <text transform="translate(77.99 147.28) rotate(70.35)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(80.29 153.05) rotate(66.27)" x="-3.25" y="0" text-anchor="start">S</text>
+      <text transform="translate(84.59 161.54) rotate(60.00)" x="-3.31" y="0" text-anchor="start">T</text>
+      <text transform="translate(89.76 169.46) rotate(53.78)" x="-3.69" y="0" text-anchor="start">A</text>
+      <text transform="translate(97.25 178.37) rotate(46.11)" x="-4.38" y="0" text-anchor="start">M</text>
+      <text transform="translate(105.96 186.27) rotate(38.36)" x="-2.94" y="0" text-anchor="start">P</text>
+      <text transform="translate(114.37 192.16) rotate(31.61)" x="-3.25" y="0" text-anchor="start">S</text>
+      <text transform="translate(119.77 195.22) rotate(27.52)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(122.92 196.79) rotate(25.20)" x="-1.06" y="0" text-anchor="start">·</text>
+      <text transform="translate(126.14 198.22) rotate(22.88)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(131.88 200.41) rotate(18.84)" x="-3.44" y="0" text-anchor="start">C</text>
+      <text transform="translate(141.59 203.11) rotate(12.20)" x="-3.69" y="0" text-anchor="start">A</text>
+      <text transform="translate(151.93 204.70) rotate(5.32)" x="-3.19" y="0" text-anchor="start">R</text>
+      <text transform="translate(163.00 205.02) rotate(-1.97)" x="-3.44" y="0" text-anchor="start">D</text>
+      <text transform="translate(173.72 203.99) rotate(-9.06)" x="-3.25" y="0" text-anchor="start">S</text>
+      <text transform="translate(179.81 202.79) rotate(-13.15)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(183.22 201.92) rotate(-15.47)" x="-1.06" y="0" text-anchor="start">·</text>
+      <text transform="translate(186.60 200.91) rotate(-17.78)" x="-0.00" y="0" text-anchor="start"> </text>
+      <text transform="translate(192.38 198.83) rotate(-21.83)" x="-3.69" y="0" text-anchor="start">A</text>
+      <text transform="translate(202.00 194.28) rotate(-28.84)" x="-3.38" y="0" text-anchor="start">N</text>
+      <text transform="translate(210.48 188.95) rotate(-35.43)" x="-3.31" y="0" text-anchor="start">T</text>
+      <text transform="translate(216.36 184.37) rotate(-40.34)" x="-0.81" y="0" text-anchor="start">I</text>
+      <text transform="translate(222.49 178.64) rotate(-45.86)" x="-3.75" y="0" text-anchor="start">Q</text>
+      <text transform="translate(229.50 170.46) rotate(-52.95)" x="-3.31" y="0" text-anchor="start">U</text>
+      <text transform="translate(235.19 161.92) rotate(-59.71)" x="-2.62" y="0" text-anchor="start">E</text>
+      <text transform="translate(239.71 153.05) rotate(-66.27)" x="-3.25" y="0" text-anchor="start">S</text>
+      <text transform="translate(242.01 147.28) rotate(-70.35)" x="-0.00" y="0" text-anchor="start"> </text>
+      <g transform="translate(243.85 141.48) rotate(-74.36)"><polygon points="0.00,-3.88 0.96,-1.32 3.69,-1.20 1.55,0.50 2.28,3.13 0.00,1.63 -2.28,3.13 -1.55,0.50 -3.69,-1.20 -0.96,-1.32"/></g>
+      </g>
+      <g class="pm-bars" stroke="none">
+      <rect x="116" y="91" width="88" height="2.6" rx="1.2"/>
+      <rect x="116" y="142.4" width="88" height="2.6" rx="1.2"/>
+      </g>
+      <g class="pm-date" stroke="none" font-family="Karla, Arial, sans-serif" font-weight="700" text-anchor="middle">
+      <text x="160" y="114" font-size="21" letter-spacing="3">DEC</text>
+      <text x="160" y="137.5" font-size="19" letter-spacing="2.5">2026</text>
+      </g>
+      </g>
       </svg>
       <div class="sticker" aria-hidden="true"><span>Real<br>photos</span></div>
       <p class="obj-label">Fig. 1 &mdash; Stamps from our store, shown in rotation</p>

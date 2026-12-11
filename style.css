@@ -378,3 +378,9 @@ h1,h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.hero-perf,.sticker{animation:none!important}.tile,.tile:hover,.btn:hover{transition:none!important}}
 .post-cta .btn-outline{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .post-cta .btn-outline:hover{background:var(--mustard);color:var(--ink)}
+
+/* Postmark v2 (preview): detailed cancel with wavy killer bars to the left.
+   Normal blend (not multiply) so the red ink stays readable over the dark stamp photo. */
+.postmark{width:57.6%;right:-7.7%;top:-7%;height:auto;transform:rotate(-6deg);color:#c2301c;opacity:.92}
+@keyframes thunk{0%{opacity:0;transform:rotate(-22deg) scale(2.2)}60%{opacity:1;transform:rotate(-3deg) scale(.92)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+@media (max-width:600px){.postmark{width:57.6%;right:-7.7%}}
