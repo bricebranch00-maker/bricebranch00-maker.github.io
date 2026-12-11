@@ -168,3 +168,32 @@ p{margin:0 0 1em}
   .band{padding:2.5rem 0}
   .btns .btn{width:100%}
 }
+
+/* Paperback books (PayPal Buy Now; see /book-config.js) */
+.book-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin:1.75rem 0 0}
+.book-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border-top:5px solid var(--red)}
+.book-card>img{width:100%;height:auto;aspect-ratio:360/466;object-fit:cover;background:#f3eee2}
+.book-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.book-kick{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 .3rem}
+.book-body h3{margin:0 0 .35rem}
+.book-body>p:not(.book-kick){color:var(--muted)}
+.pb-order{margin-top:auto;padding:1rem;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.pb-label{margin:0 0 .15rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.pb-price{margin:0 0 .6rem;font-size:1.1rem;color:var(--ink)}
+.pb-price .pb-ship{font-size:.92rem;color:var(--muted);margin-left:.25rem}
+.pb-us{margin:-.35rem 0 .6rem;font-size:.9rem;color:var(--muted)}
+.pb-status:empty{display:none}
+.pb-status{margin:0 0 .8rem}
+.pb-ships{margin:0;font-weight:700;color:var(--blue)}
+.pb-notice{background:#fbf6ea;border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:0 var(--r) var(--r) 0;padding:.7rem .9rem}
+.pb-notice p{margin:0;font-size:.95rem;line-height:1.5;color:var(--ink)}
+.pb-notice .pb-notice-title{font-weight:700;margin-bottom:.25rem;color:var(--blue)}
+.pb-form{margin:0}
+.pb-btn{width:100%;font:inherit;font-weight:700;cursor:pointer}
+.pb-btn:disabled,.pb-btn[disabled]{background:#6b7178;color:#fff;cursor:not-allowed}
+.pb-thanks{margin:1rem 0 0;padding:.8rem 1rem;border-radius:var(--r);background:#e8f0f6;border:1px solid #b9cbdb;font-weight:700;color:var(--blue)}
+.pb-thanks[hidden]{display:none}
+.books-teaser{display:grid;gap:2rem;align-items:center}
+.books-teaser-covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.books-teaser-covers img{width:100%;height:auto;aspect-ratio:360/466;object-fit:cover;border:1px solid var(--line);box-shadow:0 8px 18px rgba(0,0,0,.12);background:#fff}
+@media (min-width:820px){.books-teaser{grid-template-columns:1.1fr 1fr}}
