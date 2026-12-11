@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Iron Roots &amp; Co. News &amp; Finds</title>
+  <link>https://bricebranch00-maker.github.io/news/</link>
+  <atom:link href="https://bricebranch00-maker.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Plain-language guides for stamp collectors and news from Iron Roots &amp; Co.</description>
+  <language>en-us</language>
+  <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Stamp condition terms, explained plainly</title>
+    <link>https://bricebranch00-maker.github.io/news/stamp-condition-terms.html</link>
+    <guid isPermaLink="true">https://bricebranch00-maker.github.io/news/stamp-condition-terms.html</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+    <description>What used, mint, hinged, centering and perforation faults mean when you read a stamp listing, in plain language.</description>
+  </item>
+  <item>
+    <title>Simple ways to store and care for your stamps</title>
+    <link>https://bricebranch00-maker.github.io/news/stamp-storage-basics.html</link>
+    <guid isPermaLink="true">https://bricebranch00-maker.github.io/news/stamp-storage-basics.html</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Basic, low-cost habits for handling and storing postage stamps so they keep their color, gum and condition.</description>
+  </item>
+  <item>
+    <title>Starting a worldwide stamp collection on a small budget</title>
+    <link>https://bricebranch00-maker.github.io/news/worldwide-stamps-on-a-budget.html</link>
+    <guid isPermaLink="true">https://bricebranch00-maker.github.io/news/worldwide-stamps-on-a-budget.html</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Practical, honest tips for starting a worldwide postage stamp collection without spending much.</description>
+  </item>
+</channel>
+</rss>
