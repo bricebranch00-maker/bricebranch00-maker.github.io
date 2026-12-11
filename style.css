@@ -529,3 +529,31 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:600px){.chips{gap:8px;margin-top:20px}.chip{min-height:42px;padding:6px 14px;font-size:.95rem}.tool-num{width:46px;height:46px;font-size:1.4rem}.tool{padding:18px 16px 20px}.club{padding:0 18px 20px}.club::before{margin:0 -18px 16px}.also{padding:18px}.range-ends{font-size:.78rem}}
 @media (prefers-reduced-motion:reduce){.chip,.quiz-opt{transition:none!important}.tipcard{rotate:0deg}}
 
+
+/* Amazon links (2026-12-11): kept visually separate from the site's own paperback order box */
+.btn-amz{background:var(--turq-pale);border-color:var(--ink);color:var(--ink);flex-direction:column;gap:2px;text-align:center}
+.btn-amz:hover{background:var(--turq);color:var(--ink)}
+.amz-name{display:block;font-family:var(--body);font-weight:700;font-size:.85rem;line-height:1.2}
+.amz-label{margin:0 0 .55rem;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--turq-deep)}
+.amz-also{margin-top:14px;padding:14px 1.1rem 16px;border:3px dashed var(--turq-deep);border-radius:var(--radius-sm);background:var(--turq-pale)}
+.amz-also .btn{width:100%}
+.amz-series{margin:26px 0 0;font-size:1.02rem}
+.amz-series a,.amz-home-more a{color:var(--turq-deep);font-weight:700;text-underline-offset:3px}
+.band-amz{background:var(--turq-pale);border-top:4px solid var(--ink)}
+.amz-grid{display:grid;gap:26px;grid-template-columns:repeat(3,minmax(0,1fr));margin:2rem 0 0}
+.amz-card{background:var(--cream);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.amz-cover{height:300px;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--butter);border-bottom:3px solid var(--ink)}
+.amz-card:nth-child(3n+2) .amz-cover{background:var(--turq)}
+.amz-card:nth-child(3n) .amz-cover{background:#f7b3a6}
+.amz-cover img{max-width:100%;max-height:100%;width:auto;height:auto;border:2px solid var(--ink);border-radius:4px;box-shadow:4px 4px 0 var(--ink);background:var(--cream)}
+.amz-body{padding:1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.amz-body h3{font-size:1.12rem;line-height:1.3;margin:0 0 .5rem;overflow-wrap:anywhere}
+.amz-price{margin:0 0 .6rem;color:var(--ink)}
+.amz-price strong{font-family:var(--display);font-weight:400;font-size:1.35rem}
+.amz-body .btn{margin-top:auto;align-self:flex-start;max-width:100%}
+.amz-note{margin:26px 0 0;font-size:.95rem;color:var(--muted)}
+.amz-home{margin-top:22px;padding:16px 18px 14px;border:3px dashed var(--turq-deep);border-radius:var(--radius-sm);background:var(--turq-pale)}
+.amz-home-btns{display:flex;flex-wrap:wrap;gap:14px}
+.amz-home-more{margin:14px 0 0}
+@media (max-width:1000px){.amz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.amz-grid{grid-template-columns:minmax(0,1fr)}.amz-cover{height:280px}.amz-home-btns .btn{width:100%}.amz-body .btn{align-self:stretch}}
