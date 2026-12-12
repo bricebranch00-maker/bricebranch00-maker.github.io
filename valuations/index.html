@@ -237,22 +237,29 @@
       </div>
 
       <div class="val-field">
+        <label for="f-value">Customer Declared Value ($) <span class="val-optional" id="value-hint">(required for mail-in reviews)</span></label>
+        <input type="number" id="f-value" name="declared_value" min="0" step="0.01" inputmode="decimal" aria-describedby="value-help">
+        <p class="tool-fine" id="value-help">Your own estimate of what the stamps are worth in total. For mail-in reviews, this is the value used for shipping coverage and the liability limits in our terms.</p>
+      </div>
+
+      <div class="val-field">
         <label for="f-notes">Notes or description <span class="val-optional">(optional)</span></label>
         <textarea id="f-notes" name="notes" rows="4" placeholder="Countries, time periods, albums, or anything else that helps us understand your stamps."></textarea>
       </div>
 
       <fieldset class="q val-acks">
         <legend>Please confirm each statement</legend>
-        <label class="val-agree"><input type="checkbox" id="f-ack-scope" name="ack_estimate_only" value="yes" required> <span>I understand this service provides a collector identification and market-value estimate, not a certified, tax, estate, legal, or insurance appraisal.</span></label>
-        <label class="val-agree"><input type="checkbox" id="f-ack-terms" name="agree_terms" value="yes" required> <span>I have read and agree to the <a href="/valuations/terms.html" target="_blank" rel="noopener">Valuation Terms &amp; Liability Protection</a><span class="sr"> (opens in a new tab)</span>, including declared-value carrier insurance limits and prepayment requirements. I acknowledge and agree that Iron Roots &amp; Co. is not liable for loss, theft, or damage beyond the carrier&rsquo;s declared-value insurance coverage.</span></label>
+        <label class="val-agree"><input type="checkbox" id="f-ack-scope" name="ack_estimate_only" value="yes" required> <span>I understand this service provides a collector identification and market-value estimate, not a certified, tax, estate, legal, or insurance appraisal, and not professional philatelic expertizing, authentication, or grading.</span></label>
+        <label class="val-agree"><input type="checkbox" id="f-ack-terms" name="agree_terms" value="yes" required> <span>I have read and agree to the <a href="/valuations/terms.html" target="_blank" rel="noopener">Valuation Terms &amp; Liability Protection</a><span class="sr"> (opens in a new tab)</span>, including transit coverage limits, limits on liability while stamps are in Iron Roots &amp; Co.&rsquo;s possession, and prepayment requirements. I acknowledge and agree that Iron Roots &amp; Co. is not liable for loss, theft, or damage in transit beyond the coverage the carrier provides up to the declared value.</span></label>
         <label class="val-agree"><input type="checkbox" id="f-ack-mail" name="ack_no_mail_before_label" value="yes" required> <span>I confirm I will not mail any items until my request is approved, paid, and I receive my prepaid shipping label.</span></label>
+        <label class="val-agree"><input type="checkbox" id="f-ack-own" name="ack_ownership" value="yes" required> <span>I confirm that I legally own these stamps or have full authority to submit them for review.</span></label>
       </fieldset>
 
       <div class="val-sign">
         <div class="val-field">
           <label for="f-signature">Full Legal Name &mdash; Electronic Signature</label>
           <input type="text" id="f-signature" name="electronic_signature" autocomplete="name" required>
-          <p class="tool-fine">Typing your full legal name acts as your electronic signature on this request.</p>
+          <p class="tool-fine">By typing my full legal name, I consent to electronic records and agree this is my legally binding electronic signature.</p>
         </div>
         <div class="val-field">
           <label for="f-date">Date</label>
@@ -263,15 +270,19 @@
 
       <p class="val-errors" id="form-errors" role="alert" hidden></p>
       <button class="btn btn-red btn-lg" type="submit">Submit intake form</button>
+      <input type="text" name="_honey" id="f-honey" class="val-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="val-result" id="form-result" role="status" tabindex="-1" hidden>
-        <h3 class="val-result-h">Your intake request is ready to send.</h3>
-        <p><strong>One more step:</strong> copy the summary below and send it to us in a message through our <a href="https://www.ebay.com/str/branchingout003" rel="noopener" target="_blank">eBay store<span class="sr"> (opens in a new tab)</span></a>. Your request is not received until we get that message.</p>
+        <h3 class="val-result-h" id="result-h">Sending your intake request&hellip;</h3>
+        <p id="result-msg">Please wait a moment.</p>
+        <div id="result-fallback" hidden>
+        <p><strong>Please send it yourself:</strong> use the button below to open an email to us with your request filled in, or copy the summary and email it to us. Your request is not received until we get that email.</p>
         <label class="sr" for="intake-summary">Your intake request summary</label>
         <textarea id="intake-summary" class="val-summary" rows="16" readonly></textarea>
-        <div class="btns val-copy-row"><button class="btn btn-outline" type="button" id="copy-intake">Copy Intake Request</button></div>
+        <div class="btns val-copy-row"><a class="btn btn-red" id="mailto-intake" href="mailto:">Email My Intake Request</a> <button class="btn btn-outline" type="button" id="copy-intake">Copy Intake Request</button></div>
         <p class="val-copy-status" id="copy-status" aria-live="polite"></p>
+        </div>
       </div>
-      <p class="tool-fine">When you submit, we prepare a summary of your request for you to copy and send to us in a message through eBay.</p>
+      <p class="tool-fine">Your intake request is sent to Iron Roots &amp; Co. by email when you submit this form. We reply by email with the next steps.</p>
       <noscript><p class="tool-fine">The price estimate needs JavaScript. You can still read the pricing table above.</p></noscript>
     </form>
   </div>

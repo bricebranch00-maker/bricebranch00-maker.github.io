@@ -1,20 +1,33 @@
 /* Iron Roots & Co. stamp valuation intake form.
-   Works out the tier and price on the page. There is no form service yet, so a
-   completed form produces a summary the customer copies and sends by eBay message. */
+   Works out the tier and price on the page, checks every required field, and
+   sends the completed request by email through FormSubmit. If sending fails,
+   the page offers an email button and a copy button as a fallback. */
 (function () {
   var d = document;
   var form = d.getElementById('intake-form');
   if (!form) return;
   var countEl = d.getElementById('f-count');
   var tierEl = d.getElementById('f-tier');
+  var valueEl = d.getElementById('f-value');
   var estTier = d.getElementById('est-tier');
   var estPrice = d.getElementById('est-price');
   var estDetail = d.getElementById('est-detail');
   var errors = d.getElementById('form-errors');
   var result = d.getElementById('form-result');
+  var resultH = d.getElementById('result-h');
+  var resultMsg = d.getElementById('result-msg');
+  var fallback = d.getElementById('result-fallback');
   var summaryEl = d.getElementById('intake-summary');
   var copyBtn = d.getElementById('copy-intake');
+  var mailtoBtn = d.getElementById('mailto-intake');
   var copyStatus = d.getElementById('copy-status');
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var honey = d.getElementById('f-honey');
+
+  var INTAKE_EMAIL = 'antiqueohio003@outlook.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + INTAKE_EMAIL;
+  var SUBJECT = 'Iron Roots & Co. \u2014 New Stamp Valuation Intake Request';
+  var TERMS_VERSION = 'December 11, 2026';
 
   var FIRST_100 = 50;
   var EXTRA_100 = 45.99;
@@ -23,7 +36,6 @@
   function money(n) { return '$' + n.toFixed(2); }
   function hundreds(n) { return Math.ceil(n / 100); }
   function round2(n) { return Math.round(n * 100) / 100; }
-  // $50.00 for the first 100, plus $45.99 for each additional 100 or part of 100
   function overHundredPrice(n) { return round2(FIRST_100 + EXTRA_100 * (hundreds(n) - 1)); }
   function bulkPrice(n) { return round2(BULK_BASE + overHundredPrice(n)); }
   function extraText(n) {
@@ -31,9 +43,12 @@
     if (extra <= 0) return '$50.00 for the first 100 stamps';
     return '$50.00 for the first 100 stamps + ' + extra + ' \u00d7 $45.99 for each additional 100';
   }
+  function reviewChoice() {
+    return form.querySelector('input[name="review_type"]:checked');
+  }
   function isMail() {
-    var r = form.querySelector('input[name="review_type"]:checked');
-    return r && r.value === 'Mail-In Physical Review';
+    var r = reviewChoice();
+    return !!(r && r.value === 'Mail-In Physical Review');
   }
   function photoLimit(n) {
     if (n === 1) return 'Digital photo limit: front and back, up to 2 photos.';
@@ -55,6 +70,13 @@
     var n = Number(v);
     if (!isFinite(n) || n < 1 || Math.floor(n) !== n) return NaN;
     return n;
+  }
+  function readValue() {
+    var v = valueEl ? valueEl.value.trim() : '';
+    if (!v) return null;
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) return NaN;
+    return Math.round(n * 100) / 100;
   }
   var lastEstimate = '';
 
@@ -124,30 +146,101 @@
     return day + ', ' + time + ' ET';
   }
 
-  function buildSummary() {
-    var review = form.querySelector('input[name="review_type"]:checked');
-    var notes = d.getElementById('f-notes').value.trim();
-    var lines = [
+  var ACKS = {
+    scope: 'I understand this service provides a collector identification and market-value estimate, not a certified, tax, estate, legal, or insurance appraisal, and not professional philatelic expertizing, authentication, or grading.',
+    terms: 'I have read and agree to the Valuation Terms & Liability Protection, including transit coverage limits, limits on liability while stamps are in Iron Roots & Co.\u2019s possession, and prepayment requirements. I acknowledge and agree that Iron Roots & Co. is not liable for loss, theft, or damage in transit beyond the coverage the carrier provides up to the declared value.',
+    mail: 'I confirm I will not mail any items until my request is approved, paid, and I receive my prepaid shipping label.',
+    own: 'I confirm that I legally own these stamps or have full authority to submit them for review.'
+  };
+  var ESIGN = 'By typing my full legal name, I consent to electronic records and agree this is my legally binding electronic signature.';
+
+  function declaredText() {
+    var v = readValue();
+    if (v === null || isNaN(v)) return 'Not provided';
+    return money(v);
+  }
+
+  function collect() {
+    var review = reviewChoice();
+    return {
+      prepared: stamp(),
+      name: d.getElementById('f-name').value.trim(),
+      email: d.getElementById('f-email').value.trim(),
+      review: review ? review.value : '',
+      count: readCount(),
+      declared: declaredText(),
+      estimate: lastEstimate || 'See pricing page',
+      tierChoice: tierEl.options[tierEl.selectedIndex].text,
+      notes: d.getElementById('f-notes').value.trim() || 'None',
+      signature: d.getElementById('f-signature').value.trim(),
+      date: dateEl ? dateEl.value : todayText()
+    };
+  }
+
+  function buildSummary(c) {
+    return [
       'Iron Roots & Co. - Stamp Identification & Valuation',
       'Intake Request',
-      'Prepared: ' + stamp(),
+      'Prepared: ' + c.prepared,
+      'Terms version: ' + TERMS_VERSION,
       '',
-      'Name: ' + d.getElementById('f-name').value.trim(),
-      'Email: ' + d.getElementById('f-email').value.trim(),
-      'Type of review: ' + (review ? review.value : ''),
-      'Number of stamps: ' + readCount(),
-      'Estimated fee: ' + (lastEstimate || 'See pricing page'),
-      'Notes: ' + (notes || 'None'),
+      'Name: ' + c.name,
+      'Email: ' + c.email,
+      'Type of review: ' + c.review,
+      'Number of stamps: ' + c.count,
+      'Customer declared value: ' + c.declared,
+      'Tier selected: ' + c.tierChoice,
+      'Estimated fee: ' + c.estimate,
+      'Notes: ' + c.notes,
       '',
       'Confirmed:',
-      '- I understand this service provides a collector identification and market-value estimate, not a certified, tax, estate, legal, or insurance appraisal.',
-      '- I have read and agree to the Valuation Terms & Liability Protection, including declared-value carrier insurance limits and prepayment requirements. I acknowledge and agree that Iron Roots & Co. is not liable for loss, theft, or damage beyond the carrier\u2019s declared-value insurance coverage.',
-      '- I confirm I will not mail any items until my request is approved, paid, and I receive my prepaid shipping label.',
+      '- ' + ACKS.scope,
+      '- ' + ACKS.terms,
+      '- ' + ACKS.mail,
+      '- ' + ACKS.own,
       '',
-      'Electronic signature: ' + d.getElementById('f-signature').value.trim(),
-      'Date: ' + (dateEl ? dateEl.value : todayText())
-    ];
-    return lines.join('\n');
+      'Electronic signature: ' + c.signature,
+      ESIGN,
+      'Date: ' + c.date
+    ].join('\n');
+  }
+
+  function buildPayload(c) {
+    return {
+      _subject: SUBJECT,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: honey ? honey.value : '',
+      _replyto: c.email,
+      'Prepared': c.prepared,
+      'Terms version': TERMS_VERSION,
+      'Name': c.name,
+      'Email': c.email,
+      'Type of review': c.review,
+      'Number of stamps': String(c.count),
+      'Customer declared value': c.declared,
+      'Tier selected': c.tierChoice,
+      'Estimated fee': c.estimate,
+      'Notes': c.notes,
+      'Confirmed - estimate only': ACKS.scope,
+      'Agreed - terms and liability': ACKS.terms,
+      'Confirmed - no mailing before label': ACKS.mail,
+      'Confirmed - ownership': ACKS.own,
+      'Electronic signature': c.signature,
+      'E-SIGN consent': ESIGN,
+      'Signature date': c.date
+    };
+  }
+
+  function showFallback(c, summary) {
+    resultH.textContent = 'Your intake request could not be sent automatically.';
+    resultMsg.textContent = 'Nothing has reached us yet. Please use one of the options below so we receive your request.';
+    if (summaryEl) summaryEl.value = summary;
+    if (mailtoBtn) {
+      mailtoBtn.href = 'mailto:' + INTAKE_EMAIL + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(summary);
+    }
+    if (copyStatus) copyStatus.textContent = '';
+    fallback.hidden = false;
   }
 
   form.addEventListener('submit', function (e) {
@@ -158,15 +251,20 @@
     var ackScope = d.getElementById('f-ack-scope');
     var agree = d.getElementById('f-ack-terms');
     var ackMail = d.getElementById('f-ack-mail');
+    var ackOwn = d.getElementById('f-ack-own');
     var signature = d.getElementById('f-signature');
     var n = readCount();
+    var dv = readValue();
     if (!name.value.trim()) problems.push('Please enter your name.');
     if (!email.value.trim() || !email.checkValidity()) problems.push('Please enter a valid email address.');
-    if (!form.querySelector('input[name="review_type"]:checked')) problems.push('Please choose a digital photo review or a mail-in physical review.');
+    if (!reviewChoice()) problems.push('Please choose a digital photo review or a mail-in physical review.');
     if (n === null || isNaN(n)) problems.push('Please enter the number of stamps as a whole number, 1 or more.');
+    if (isMail() && dv === null) problems.push('Please enter the declared value of your stamps for a mail-in review.');
+    if (dv !== null && isNaN(dv)) problems.push('Please enter the declared value as a dollar amount, such as 150 or 150.00.');
     if (!ackScope.checked) problems.push('Please confirm that you understand this service is an estimate, not an appraisal.');
     if (!agree.checked) problems.push('Please read and agree to the Valuation Terms & Liability Protection.');
     if (!ackMail.checked) problems.push('Please confirm that you will not mail any items before you receive your prepaid shipping label.');
+    if (!ackOwn.checked) problems.push('Please confirm that you own these stamps or have full authority to submit them.');
     if (!signature.value.trim()) problems.push('Please type your full legal name as your electronic signature.');
     else if (name.value.trim() && signature.value.trim().toLowerCase() !== name.value.trim().toLowerCase()) problems.push('Your electronic signature should match the name entered above.');
     if (problems.length) {
@@ -177,10 +275,45 @@
     }
     errors.hidden = true;
     update();
-    if (summaryEl) summaryEl.value = buildSummary();
-    if (copyStatus) copyStatus.textContent = '';
+    var c = collect();
+    var summary = buildSummary(c);
     result.hidden = false;
+    fallback.hidden = true;
+    resultH.textContent = 'Sending your intake request\u2026';
+    resultMsg.textContent = 'Please wait a moment.';
     result.focus();
+
+    if (honey && honey.value) return; // likely an automated submission
+
+    if (typeof fetch !== 'function') { showFallback(c, summary); return; }
+    if (submitBtn) submitBtn.disabled = true;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(buildPayload(c)),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        var ok = res.ok && (data.success === true || data.success === 'true');
+        if (ok) {
+          resultH.textContent = 'Thank you. Your intake request has been sent.';
+          resultMsg.textContent = 'We will review it and reply to you by email with the next steps. Please do not mail any stamps until your request is approved, your invoice is paid, and you receive your prepaid shipping label.';
+          form.querySelectorAll('input, select, textarea, button').forEach(function (el) {
+            if (el.type !== 'button' && el !== submitBtn) el.readOnly = (el.tagName !== 'SELECT' && el.type !== 'checkbox' && el.type !== 'radio') ? true : el.readOnly;
+          });
+          if (submitBtn) submitBtn.disabled = true;
+        } else {
+          showFallback(c, summary);
+        }
+      });
+    }).catch(function () {
+      showFallback(c, summary);
+    }).then(function () {
+      clearTimeout(timer);
+      if (submitBtn && resultH.textContent.indexOf('Thank you') !== 0) submitBtn.disabled = false;
+    });
   });
 
   function fallbackCopy() {
@@ -194,8 +327,8 @@
     copyBtn.addEventListener('click', function () {
       function done(ok) {
         copyStatus.textContent = ok
-          ? 'Copied. Now paste it into a message to us through our eBay store.'
-          : 'The summary is selected. Press Ctrl+C (or tap and hold, then Copy) to copy it, then paste it into a message to us through our eBay store.';
+          ? 'Copied. Now paste it into an email to us using the Email My Intake Request button.'
+          : 'The summary is selected. Press Ctrl+C (or tap and hold, then Copy) to copy it, then paste it into an email to us.';
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summaryEl.value).then(function () { done(true); }, function () { done(fallbackCopy()); });
